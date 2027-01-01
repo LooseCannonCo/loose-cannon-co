@@ -32,10 +32,10 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const items = await client.fetch<CaseStudyListItem[]>(getAllCaseStudies);
-  // "ayye" is served by the bespoke static route src/app/work/ayye/page.tsx,
-  // which takes precedence over this dynamic template, so exclude it here.
+  // "ayye" and "oodles" are served by bespoke static routes in src/app/work,
+  // which take precedence over this dynamic template, so exclude them here.
   return items
-    .filter((i) => i.slug && i.slug !== "ayye")
+    .filter((i) => i.slug && i.slug !== "ayye" && i.slug !== "oodles")
     .map((i) => ({ slug: i.slug }));
 }
 

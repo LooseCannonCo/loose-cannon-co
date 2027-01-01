@@ -1,0 +1,359 @@
+/* Oodles case study (Case 004). LC canvas and type, client color only inside
+ * the client's own images. */
+
+.heroImg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 2px solid var(--lc-plum);
+  box-shadow: var(--lc-offset-block);
+}
+
+.section {
+  padding: var(--lc-space-chapter) 0 0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: var(--lc-section-title-grid);
+  gap: var(--lc-section-gap);
+  align-items: start;
+  margin-bottom: var(--lc-space-sub);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--lc-display);
+  font-variation-settings: "opsz" var(--lc-opsz-section-title), "wght" var(--lc-weight-display);
+  font-weight: var(--lc-weight-display);
+  font-size: var(--lc-size-section-title);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.copy {
+  margin: 0;
+  padding-top: 8px;
+  max-width: 540px;
+  font-size: var(--lc-size-body);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.source {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.72;
+  text-wrap: pretty;
+}
+
+/* ── The answer: full-bleed cat ─────────────────────────────────────────── */
+.punch {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: var(--lc-space-chapter);
+  padding: clamp(56px, 8vw, 128px) max(var(--lc-page-pad), 10vw);
+  background: #fffaee; /* the post's own background, so the edge disappears */
+}
+
+/* Never cropped, and capped so the cat keeps clear space at any width. */
+.punch img {
+  width: 100%;
+  max-width: 1160px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ── Post wall: three columns, middle one dropped ───────────────────────── */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px 40px;
+}
+
+.post {
+  margin: 0;
+}
+
+.post:nth-child(3n + 2) {
+  transform: translateY(64px);
+}
+
+.post img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1.5px solid var(--lc-plum);
+  box-shadow: var(--lc-offset-block);
+}
+
+.post figcaption {
+  margin-top: 22px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* ── Creators ───────────────────────────────────────────────────────────── */
+.creators {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 72px;
+  align-items: center;
+  padding-top: 64px;
+}
+
+.callImg {
+  width: 100%;
+  border: 1.5px solid var(--lc-plum);
+  box-shadow: var(--lc-offset-block);
+}
+
+.creators .copy {
+  padding-top: 20px;
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: repeat(33, 1fr);
+  gap: 5px;
+  margin-top: 40px;
+}
+
+.dot,
+.dotGoal {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lc-pink-3);
+}
+
+.dotGoal {
+  background: var(--lc-plum);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend i {
+  width: 13px;
+}
+
+/* ── Growth: full-bleed plum ────────────────────────────────────────────── */
+.growth {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: var(--lc-space-chapter);
+  padding: 120px 0;
+  background: var(--lc-plum);
+  color: var(--lc-pink-0);
+}
+
+.growthInner {
+  max-width: var(--lc-page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--lc-page-pad);
+}
+
+.growthSvg {
+  width: 100%;
+  height: auto;
+}
+
+.chartNote {
+  font-family: var(--lc-body);
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--lc-pink-0);
+}
+
+.chartNum {
+  font-family: var(--lc-display);
+  font-variation-settings: "opsz" 48, "wght" 700;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  fill: var(--lc-pink-0);
+}
+
+.pace {
+  display: none;
+  margin: 28px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* The climb wipes in left to right instead of the default rise. */
+.climb[data-reveal] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-10% 100% -10% 0);
+  transition: clip-path 1.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.climb[data-reveal][data-revealed="true"] {
+  clip-path: inset(-10% -5% -10% 0);
+}
+
+.growth .source {
+  margin-top: 20px;
+}
+
+/* ── Receipts ───────────────────────────────────────────────────────────── */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.vis {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+}
+
+.cap {
+  margin: 0;
+  max-width: 300px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.bubbles {
+  width: 100%;
+  height: 100%;
+}
+
+.bubbleLbl {
+  font-family: var(--lc-body);
+  font-size: 8px;
+  font-weight: 600;
+  fill: var(--lc-plum);
+}
+
+/* ── Brand replies ──────────────────────────────────────────────────────── */
+.replies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.replies li {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-top: 1.5px solid var(--lc-plum);
+}
+
+.who {
+  font-size: var(--lc-size-body);
+  font-weight: 600;
+}
+
+.said {
+  font-family: var(--lc-display);
+  font-variation-settings: "opsz" 72, "wght" var(--lc-weight-display);
+  font-weight: var(--lc-weight-display);
+  font-size: clamp(28px, 4.6vw, 60px);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .head,
+  .creators,
+  .trio {
+    grid-template-columns: 1fr;
+  }
+  .head {
+    gap: 12px;
+  }
+  .creators {
+    gap: 48px;
+    padding-top: 0;
+  }
+  .wall {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+  .post:nth-child(3n + 2) {
+    transform: none;
+  }
+  .post figcaption {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .punch {
+    padding: 56px var(--lc-page-pad-mobile);
+  }
+  .dots {
+    gap: 3px;
+  }
+  .growth {
+    padding: 72px 0;
+  }
+  .growthInner {
+    padding: 0 var(--lc-page-pad-mobile);
+  }
+  /* Whole chart stays in view on phones: bigger labels, pace moves below. */
+  .growthSvg {
+    overflow: visible;
+  }
+  .chartNote {
+    font-size: 42px;
+  }
+  .chartNum {
+    font-size: 64px;
+  }
+  .endNum {
+    text-anchor: end;
+    transform: translate(24px, -46px);
+  }
+  .dateNote {
+    transform: translateY(22px);
+  }
+  .wideOnly {
+    display: none;
+  }
+  .pace {
+    display: block;
+  }
+  .replies li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .climb[data-reveal] {
+    clip-path: none;
+    transition: none;
+  }
+}
